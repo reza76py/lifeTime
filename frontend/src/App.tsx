@@ -1,0 +1,40 @@
+
+
+import { useState } from "react";
+import Start from "./pages/Start";
+import Level1 from "./pages/Level1";
+
+function App() {
+  const [userId, setUserId] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-zinc-900 to-zinc-800 text-zinc-100">
+      {/* Top brand bar */}
+      <header className="border-b border-zinc-700/50">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center">
+          <span className="text-lg font-semibold tracking-wide">
+            Rez<span className="text-emerald-400">Teche</span>
+          </span>
+          <span className="ml-3 text-xs text-zinc-400">
+            Life Time Allocation
+          </span>
+        </div>
+      </header>
+
+      {/* Main content */}
+      <main className="max-w-5xl mx-auto px-6 py-12">
+        <div className="bg-zinc-900/60 backdrop-blur rounded-2xl shadow-xl border border-zinc-700/50 p-8">
+          {!userId && <Start onCreated={setUserId} />}
+          {userId && <Level1 userId={userId} />}
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="text-center text-xs text-zinc-500 py-6">
+        © {new Date().getFullYear()} RezTeche · Engineering-Driven Insight
+      </footer>
+    </div>
+  );
+}
+
+export default App;
