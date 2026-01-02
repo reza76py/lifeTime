@@ -1,8 +1,8 @@
-
 import { useEffect, useRef, useState } from "react";
 import { submitLevel1 } from "../api/level1";
 import type { Level1Result, Level1Payload } from "../api/level1";
 import LifeBar from "../components/LifeBar";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   userId: number;
@@ -22,6 +22,7 @@ export default function Level1({ userId }: Props) {
   const [loading, setLoading] = useState(false);
 
   const debounceRef = useRef<number | null>(null);
+  const navigate = useNavigate();
 
   // 🔥 LIVE UPDATE LOGIC
   useEffect(() => {
@@ -37,9 +38,7 @@ export default function Level1({ userId }: Props) {
         const r = await submitLevel1(userId, inputs);
         setResult(r);
       } catch (e: unknown) {
-        setError(
-          e instanceof Error ? e.message : "Failed to update graph"
-        );
+        setError(e instanceof Error ? e.message : "Failed to update graph");
       } finally {
         setLoading(false);
       }
@@ -52,32 +51,26 @@ export default function Level1({ userId }: Props) {
 
   return (
     <div className="space-y-8 max-w-xl mx-auto">
-      <h2 className="text-xl font-semibold">Necessary Time</h2>
+      <h2 className="text-xl font-semibold">Survival & obligation</h2>
 
       {/* INPUTS */}
       <div className="space-y-4">
         <Input
           label="Sleep (hours/day)"
           value={inputs.sleep_hours_per_day}
-          onChange={(v) =>
-            setInputs({ ...inputs, sleep_hours_per_day: v })
-          }
+          onChange={(v) => setInputs({ ...inputs, sleep_hours_per_day: v })}
         />
 
         <Input
           label="Work (hours/day)"
           value={inputs.work_hours_per_day}
-          onChange={(v) =>
-            setInputs({ ...inputs, work_hours_per_day: v })
-          }
+          onChange={(v) => setInputs({ ...inputs, work_hours_per_day: v })}
         />
 
         <Input
           label="Work days / week"
           value={inputs.work_days_per_week}
-          onChange={(v) =>
-            setInputs({ ...inputs, work_days_per_week: v })
-          }
+          onChange={(v) => setInputs({ ...inputs, work_days_per_week: v })}
         />
 
         <Input
@@ -91,9 +84,7 @@ export default function Level1({ userId }: Props) {
         <Input
           label="Daily routine (hours/day)"
           value={inputs.daily_routine_hours}
-          onChange={(v) =>
-            setInputs({ ...inputs, daily_routine_hours: v })
-          }
+          onChange={(v) => setInputs({ ...inputs, daily_routine_hours: v })}
         />
       </div>
 
@@ -109,6 +100,22 @@ export default function Level1({ userId }: Props) {
           routine={result.routine_years}
           free={result.free_years}
         />
+      )}
+
+      {/* GO TO CATEGORY 2 */}
+      {result && (
+        <div className="pt-6 border-t border-zinc-800">
+          <button
+            onClick={() => navigate("/maintenance")}
+            className="w-full rounded bg-emerald-600 px-4 py-3 text-sm font-medium text-black hover:bg-emerald-500 transition"
+          >
+            Go to Life Maintenance
+          </button>
+
+          <p className="mt-2 text-xs text-zinc-500 text-center">
+            Uses your remaining free time
+          </p>
+        </div>
       )}
     </div>
   );
