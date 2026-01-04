@@ -7,7 +7,7 @@ type Props = {
 
 export default function Start({ onCreated }: Props) {
   const [age, setAge] = useState("");
-  const [lifeExpectancy, setLifeExpectancy] = useState("80");
+  const [lifeExpectancy, setLifeExpectancy] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -45,21 +45,19 @@ export default function Start({ onCreated }: Props) {
           Define your life context
         </h1>
         <p className="text-sm text-zinc-400 leading-relaxed">
-          These two numbers define the timeline everything else must fit into.
+          These two numbers define the timeline of your life
         </p>
       </div>
 
       {/* Form */}
       <div className="space-y-6">
         <div className="space-y-2">
-          <label className="block text-xs uppercase tracking-wide text-zinc-400">
-            Current age
-          </label>
+
           <input
             type="number"
             value={age}
             onChange={(e) => setAge(e.target.value)}
-            placeholder="40"
+            placeholder="current age"
             className="
               w-full rounded-lg px-4 py-3
               bg-zinc-900 border border-zinc-700
@@ -70,14 +68,12 @@ export default function Start({ onCreated }: Props) {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-xs uppercase tracking-wide text-zinc-400">
-            Life expectancy
-          </label>
+
           <input
             type="number"
             value={lifeExpectancy}
             onChange={(e) => setLifeExpectancy(e.target.value)}
-            placeholder="80"
+            placeholder="life expectancy"
             className="
               w-full rounded-lg px-4 py-3
               bg-zinc-900 border border-zinc-700
@@ -111,9 +107,7 @@ export default function Start({ onCreated }: Props) {
       </button>
 
       {/* Subtle hint */}
-      <p className="text-xs text-zinc-500 text-center">
-        You can adjust these assumptions later.
-      </p>
+
     </div>
   );
 }

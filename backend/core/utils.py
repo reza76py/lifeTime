@@ -41,3 +41,23 @@ def calculate_level1(user, input_data):
         "routine_years": routine_years,
         "free_years": max(free_years, 0),
     }
+
+def calculate_cat2_years(activities, remaining_years):
+    """
+    Convert Category2 hours/week into years, capped to remaining_years.
+    """
+    total_hours_per_week = sum(
+        a.hours_per_week for a in activities if getattr(a, "is_active", True)
+    )
+
+    total_hours = total_hours_per_week * WEEKS_PER_YEAR * remaining_years
+
+    maintenance_years = total_hours / (24 * DAYS_PER_YEAR)
+
+    # Clamp
+    if maintenance_years < 0:
+        maintenance_years = 0
+    if maintenance_years > remaining_years:
+        maintenance_years = remaining_years
+
+    return maintenance_years

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import UserProfile, Level1TimeInput, Level1ComputedResult
+from .models import UserProfile, Level1TimeInput, Level1ComputedResult, Category2Activity
 
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
@@ -30,4 +30,18 @@ class Level1ComputedResultSerializer(serializers.ModelSerializer):
             "commute_years",
             "routine_years",
             "free_years",
+        ]
+
+
+class Category2ActivitySerializer(serializers.ModelSerializer):
+    source = serializers.ReadOnlyField()
+
+    class Meta:
+        model = Category2Activity
+        fields = [
+            "id",
+            "name",
+            "hours_per_week",
+            "source",
+            "is_active",
         ]

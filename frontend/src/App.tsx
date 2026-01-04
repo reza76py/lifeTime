@@ -129,7 +129,8 @@ function App() {
                 path="/maintenance"
                 element={
                   userId ? (
-                    <Maintenance />
+                    <Maintenance userId={userId} />
+
                   ) : (
                     <Navigate to="/" replace />
                   )
@@ -139,10 +140,7 @@ function App() {
           </div>
         </main>
 
-        {/* Footer */}
-        <footer className="text-center text-xs text-zinc-500 py-6">
-          © {new Date().getFullYear()} RezTeche · Engineering-Driven Insight
-        </footer>
+
       </div>
     </BrowserRouter>
   );
