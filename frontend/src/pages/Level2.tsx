@@ -83,12 +83,10 @@ export default function Level2({ userId }: Props) {
             commute={adjusted.commute_years}
             routine={adjusted.routine_years}
             free={adjusted.free_years}
-            maintenance={[
-              {
-                label: "Maintenance",
-                value: summary?.maintenance_years ?? 0,
-              },
-            ]}
+            maintenance={(summary?.category2 ?? []).map((a) => ({
+              label: a.label,
+              value: a.years,
+            }))}
           />
           <p className="text-xs text-zinc-500">
             Category 2 life allocation (maintenance used:{" "}

@@ -3,6 +3,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import ValidationError
+from .utils import calculate_level1, calculate_cat2_years, DAYS_PER_YEAR, WEEKS_PER_YEAR
+
 
 from .models import UserProfile, Level1TimeInput, Level1ComputedResult, Category2Activity
 from .serializers import (
@@ -135,6 +137,15 @@ class LifeSummaryView(APIView):
         remaining_years = level1.remaining_years
 
         activities = Category2Activity.objects.filter(user=user, is_active=True)
+        activity_breakdown = []
+        for a in activities:
+            years = (a.hours_per_week * WEEKS_PER_YEAR * remaining_years) / (24 * DAYS_PER_YEAR)
+            if years > 0:
+                activity_breakdown.append({
+                    "label": a.name,
+                    "years": years,
+                })
+
         maintenance_years = calculate_cat2_years(activities, remaining_years)
 
         adjusted_free = max(level1.free_years - maintenance_years, 0)
@@ -150,6 +161,7 @@ class LifeSummaryView(APIView):
                     "free_years": level1.free_years,
                 },
                 "maintenance_years": maintenance_years,
+                "category2": activity_breakdown,
                 "adjusted": {
                     "remaining_years": level1.remaining_years,
                     "sleep_years": level1.sleep_years,
