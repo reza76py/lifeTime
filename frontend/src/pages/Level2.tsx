@@ -19,6 +19,7 @@ export default function Level2({ userId }: Props) {
   const [loading, setLoading] = useState(false);
   const [customLabel, setCustomLabel] = useState("");
   const [customHours, setCustomHours] = useState<number>(0);
+  const [added, setAdded] = useState<Record<string, boolean>>({});
 
   const [hours, setHours] = useState<Record<string, number>>(() =>
     Object.fromEntries(PRESETS.map((p) => [p, 0]))
@@ -52,7 +53,7 @@ export default function Level2({ userId }: Props) {
       await addCategory2(userId, label, value);
 
       await refresh();
-      setHours((prev) => ({ ...prev, [label]: 0 }));
+      setAdded((prev) => ({ ...prev, [label]: true }));
     } catch (e: unknown) {
       const errorMessage =
         e &&
@@ -200,6 +201,7 @@ function MaintenanceItem({
           type="number"
           min={0}
           value={value}
+          disabled={disabled}
           onChange={(e) => onValueChange(Number(e.target.value))}
           className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
         />
