@@ -17,6 +17,9 @@ const PRESETS = [
 export default function Level2({ userId }: Props) {
   const [summary, setSummary] = useState<LifeSummaryResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [customLabel, setCustomLabel] = useState("");
+  const [customHours, setCustomHours] = useState<number>(0);
+
   const [hours, setHours] = useState<Record<string, number>>(() =>
     Object.fromEntries(PRESETS.map((p) => [p, 0]))
   );
@@ -66,6 +69,35 @@ export default function Level2({ userId }: Props) {
     }
   };
 
+  const handleAddCustom = async () => {
+    if (!customLabel.trim()) {
+      setError("Enter an activity name.");
+      return;
+    }
+
+    if (!customHours || customHours <= 0) {
+      setError("Enter hours/week > 0.");
+      return;
+    }
+
+    try {
+      setError("");
+      setLoading(true);
+
+      await addCategory2(userId, customLabel.trim(), customHours);
+
+      await refresh();
+
+      // reset inputs
+      setCustomLabel("");
+      setCustomHours(0);
+    } catch {
+      setError("Failed to add custom activity.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const adjusted = summary?.adjusted;
 
   return (
@@ -110,18 +142,36 @@ export default function Level2({ userId }: Props) {
       </div>
 
       {/* CUSTOM ADD (unchanged placeholder) */}
-      <div className="pt-6 border-t border-zinc-800">
+      <div className="pt-6 border-t border-zinc-800 space-y-3">
+        <label className="text-sm text-zinc-400">
+          Custom activity (hours/week)
+        </label>
+
         <input
           type="text"
-          placeholder="Describe an activity to add…"
+          value={customLabel}
+          onChange={(e) => setCustomLabel(e.target.value)}
+          placeholder="e.g. Meditation, Side project, Reading"
           className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
         />
-        <button
-          disabled
-          className="mt-2 w-full rounded bg-zinc-700 px-4 py-2 text-sm text-zinc-400 cursor-not-allowed"
-        >
-          Add (AI coming soon)
-        </button>
+
+        <div className="flex items-center gap-3">
+          <input
+            type="number"
+            min={0}
+            value={customHours}
+            onChange={(e) => setCustomHours(Number(e.target.value))}
+            className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
+          />
+
+          <button
+            onClick={handleAddCustom}
+            disabled={loading}
+            className="shrink-0 rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-black hover:bg-emerald-500 disabled:opacity-40 transition"
+          >
+            Add
+          </button>
+        </div>
       </div>
     </div>
   );

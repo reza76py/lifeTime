@@ -1,5 +1,4 @@
 import { api } from "./client";
-import type { Level1Result } from "./level1";
 
 export type LifeSummaryResponse = {
   level1: {

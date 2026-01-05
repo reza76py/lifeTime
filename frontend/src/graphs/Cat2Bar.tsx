@@ -87,7 +87,7 @@ export default function Cat2Bar({
   let cumulative = 0;
 
   return (
-    <div className="w-full space-y-3">
+    <div className="w-full space-y-2">
       {/* BAR */}
       <div className="relative w-full h-9 flex rounded-lg overflow-hidden bg-zinc-800 border border-zinc-700/60">
         {segments.map((s) => {
