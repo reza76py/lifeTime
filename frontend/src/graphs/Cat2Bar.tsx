@@ -13,6 +13,7 @@ type Props = {
   commute: number;
   routine: number;
   free: number;
+  maintenance?: { label: string; value: number }[];
 };
 
 export default function Cat2Bar({
@@ -21,6 +22,7 @@ export default function Cat2Bar({
   commute,
   routine,
   free,
+  maintenance,
 }: Props) {
   const segments: Segment[] = [
     {
@@ -55,6 +57,16 @@ export default function Cat2Bar({
       textClass: "text-zinc-100",
       dotClass: "bg-zinc-500",
     },
+
+    // ✅ CATEGORY 2 SEGMENTS (NEW)
+    ...(maintenance ?? []).map((m, i) => ({
+      key: `m-${i}`,
+      label: m.label,
+      value: m.value,
+      barClass: "bg-blue-500/60",
+      textClass: "text-white",
+      dotClass: "bg-blue-400",
+    })),
     {
       key: "free",
       label: "Free",
