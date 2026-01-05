@@ -28,4 +28,4 @@ N --> O[LifeSummaryView.get<br/>views.py]
 O --> P[calculate_category2_years<br/>utils.py]
 P --> Q[Global Life Result JSON]
 
-Q --> R[LifeBar graph updates<br/>App.tsx]
+Q --> R[Cat1Bar graph updates<br/>App.tsx]

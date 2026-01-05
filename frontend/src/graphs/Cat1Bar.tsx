@@ -15,7 +15,7 @@ type Props = {
   free: number;
 };
 
-export default function LifeBar({ sleep, work, commute, routine, free }: Props) {
+export default function Cat1Bar({ sleep, work, commute, routine, free }: Props) {
   const segments: Segment[] = [
     {
       key: "sleep",
@@ -119,7 +119,7 @@ export default function LifeBar({ sleep, work, commute, routine, free }: Props) 
               key={s.key}
               style={{
                 left: `${centerPct}%`,
-                transform: " rotate(90deg)",
+                transform: " rotate(45deg)",
                 transformOrigin: "top left",
               }}
               className="absolute top-0 left-0 flex items-center gap-1"
