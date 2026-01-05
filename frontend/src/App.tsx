@@ -3,9 +3,9 @@ import { useState } from "react";
 
 import Start from "./pages/Start";
 import Level1 from "./pages/Level1";
-import Maintenance from "./pages/Maintenance";
+import Level2 from "./pages/Level2";
 
-import Cat1Bar from "./graphs/Cat1Bar";
+// import Cat1Bar from "./graphs/Cat1Bar";
 import type { Level1Result } from "./api/level1";
 
 function App() {
@@ -32,21 +32,6 @@ function App() {
         {/* Main content */}
         <main className="max-w-5xl mx-auto px-6 py-12">
           <div className="bg-zinc-900/60 backdrop-blur rounded-2xl shadow-xl border border-zinc-700/50 p-8 space-y-8">
-            {/* ✅ GLOBAL GRAPH (single source of truth) */}
-            {lifeResult && (
-              <div className="space-y-2">
-                <Cat1Bar
-                  sleep={lifeResult.sleep_years}
-                  work={lifeResult.work_years}
-                  commute={lifeResult.commute_years}
-                  routine={lifeResult.routine_years}
-                  free={lifeResult.free_years}
-                />
-                <p className="text-xs text-zinc-500">
-                  Live graph updates as you change inputs.
-                </p>
-              </div>
-            )}
 
             <Routes>
               {/* Start */}
@@ -70,6 +55,7 @@ function App() {
                       userId={userId}
                       onResultChange={setLifeResult}
                       hasResult={!!lifeResult}
+                      result={lifeResult}
                     />
                   ) : (
                     <Navigate to="/" replace />
@@ -82,7 +68,7 @@ function App() {
                 path="/maintenance"
                 element={
                   userId ? (
-                    <Maintenance userId={userId} />
+                    <Level2 userId={userId} />
                   ) : (
                     <Navigate to="/" replace />
                   )

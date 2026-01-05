@@ -2,15 +2,21 @@ import { useEffect, useRef, useState } from "react";
 import { submitLevel1 } from "../api/level1";
 import type { Level1Result, Level1Payload } from "../api/level1";
 import { useNavigate } from "react-router-dom";
+import Cat1Bar from "../graphs/Cat1Bar";
 
 type Props = {
   userId: number;
   onResultChange: (r: Level1Result) => void;
-  // NEW: parent tells us if we already have a result (for enabling the button)
   hasResult: boolean;
+  result: Level1Result | null; // ✅ ADD THIS
 };
 
-export default function Level1({ userId, onResultChange, hasResult }: Props) {
+export default function Level1({
+  userId,
+  onResultChange,
+  hasResult,
+  result,
+}: Props) {
   const [inputs, setInputs] = useState<Level1Payload>({
     sleep_hours_per_day: 7,
     work_hours_per_day: 8,
@@ -54,6 +60,20 @@ export default function Level1({ userId, onResultChange, hasResult }: Props) {
   return (
     <div className="space-y-8 max-w-xl mx-auto">
       <h2 className="text-xl font-semibold">Survival & obligation</h2>
+
+      {/* ✅ CATEGORY 1 GRAPH */}
+      {hasResult && result && (
+        <div className="space-y-2 pt-4">
+          <Cat1Bar
+            sleep={result.sleep_years}
+            work={result.work_years}
+            commute={result.commute_years}
+            routine={result.routine_years}
+            free={result.free_years}
+          />
+          <p className="text-xs text-zinc-500">Category 1 life allocation</p>
+        </div>
+      )}
 
       {/* INPUTS */}
       <div className="space-y-4">
@@ -100,7 +120,7 @@ export default function Level1({ userId, onResultChange, hasResult }: Props) {
             onClick={() => navigate("/maintenance")}
             className="w-full rounded bg-emerald-600 px-4 py-3 text-sm font-medium text-black hover:bg-emerald-500 transition"
           >
-            Go to Life Maintenance
+            Go to Life Level2
           </button>
 
           <p className="mt-2 text-xs text-zinc-500 text-center">

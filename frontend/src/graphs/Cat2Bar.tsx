@@ -125,7 +125,7 @@ export default function Cat2Bar({
               key={s.key}
               style={{
                 left: `${centerPct}%`,
-                transform: "rotate(90deg)",
+                transform: "rotate(45deg)",
                 transformOrigin: "top left",
               }}
               className="absolute top-0 left-0 flex items-center gap-1"
