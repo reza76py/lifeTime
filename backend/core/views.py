@@ -6,12 +6,13 @@ from rest_framework.exceptions import ValidationError
 from .utils import calculate_level1, calculate_cat2_years, DAYS_PER_YEAR, WEEKS_PER_YEAR
 
 
-from .models import UserProfile, Level1TimeInput, Level1ComputedResult, Category2Activity
+from .models import UserProfile, Level1TimeInput, Level1ComputedResult, Category2Activity, Category3Activity
 from .serializers import (
     UserProfileSerializer,
     Level1TimeInputSerializer,
     Level1ComputedResultSerializer,
     Category2ActivitySerializer,
+    Category3ActivitySerializer,
 )
 from .utils import calculate_level1, calculate_cat2_years
 
@@ -112,6 +113,26 @@ class Category2View(APIView):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 
+class Category3View(APIView):
+    def get(self, request, user_id):
+        user = get_object_or_404(UserProfile, id=user_id)
+        activities = Category3Activity.objects.filter(user=user, is_active=True)
+        serializer = Category3ActivitySerializer(activities, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def post(self, request, user_id):
+        user = get_object_or_404(UserProfile, id=user_id)
+
+        serializer = Category3ActivitySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        activity = serializer.save(user=user)
+        return Response(
+            Category3ActivitySerializer(activity).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+
 
 
 class LifeSummaryView(APIView):
@@ -146,9 +167,23 @@ class LifeSummaryView(APIView):
                     "years": years,
                 })
 
+        cat3_activities = Category3Activity.objects.filter(user=user, is_active=True)
+
+        cat3_breakdown = []
+        for a in cat3_activities:
+            years = (a.hours_per_week * WEEKS_PER_YEAR * remaining_years) / (24 * DAYS_PER_YEAR)
+            if years > 0:
+                cat3_breakdown.append({
+                    "label": a.name,
+                    "years": years,
+                })
+
+        leakage_years = calculate_cat2_years(cat3_activities, remaining_years)
+
+
         maintenance_years = calculate_cat2_years(activities, remaining_years)
 
-        adjusted_free = max(level1.free_years - maintenance_years, 0)
+        adjusted_free = max(level1.free_years - maintenance_years - leakage_years, 0)
 
         return Response(
             {
@@ -161,7 +196,9 @@ class LifeSummaryView(APIView):
                     "free_years": level1.free_years,
                 },
                 "maintenance_years": maintenance_years,
+                "leakage_years": leakage_years,
                 "category2": activity_breakdown,
+                "category3": cat3_breakdown,
                 "adjusted": {
                     "remaining_years": level1.remaining_years,
                     "sleep_years": level1.sleep_years,

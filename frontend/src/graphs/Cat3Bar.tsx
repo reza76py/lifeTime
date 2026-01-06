@@ -25,9 +25,10 @@ export default function Cat3Bar({
     { label: "Work", value: work },
     { label: "Commute", value: commute },
     { label: "Routine", value: routine },
-  ];
+    { label: "Free", value: free },
+];
 
-  const all = [...base, ...leakage, { label: "Remaining", value: free }];
+const all = [...base, ...leakage];
 
   const total = all.reduce((s, a) => s + a.value, 0);
 

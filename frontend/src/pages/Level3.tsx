@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import Cat3Bar from "../graphs/Cat3Bar";
 import { fetchLifeSummary, type LifeSummaryResponse } from "../api/lifeSummary";
-import { addCategory2 } from "../api/category2";
+import { addCategory3 } from "../api/category3";
+
 
 type Props = {
   userId: number;
@@ -40,7 +41,8 @@ export default function Level3({ userId }: Props) {
       setError("");
       setLoading(true);
 
-      await addCategory2(userId, label, customHours);
+      await addCategory3(userId, customLabel.trim(), customHours);
+
 
       setCustomLabel("");
       setCustomHours(0);
@@ -56,7 +58,7 @@ export default function Level3({ userId }: Props) {
   const previewLeakage = useMemo(() => {
     if (!summary) return [];
 
-    return (summary.category2 ?? []).map((a) => ({
+    return (summary.category3 ?? []).map((a) => ({
       label: a.label,
       value: a.years,
     }));
@@ -100,7 +102,7 @@ export default function Level3({ userId }: Props) {
         <div className="space-y-3">
           <h3 className="text-sm text-zinc-400">Life leakage list</h3>
           <ul className="text-sm text-zinc-300 space-y-1">
-            {summary.category2.map((a) => (
+            {summary.category3.map((a) => (
               <li key={a.label}>
                 • {a.label}: {a.years.toFixed(2)} years lost
               </li>
