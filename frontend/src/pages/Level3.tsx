@@ -68,16 +68,7 @@ export default function Level3({ userId }: Props) {
 
   return (
     <div className="space-y-8 max-w-xl mx-auto">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Life Level 3 — Leakage</h2>
-
-        <button
-          onClick={() => setSummaryMode((v) => !v)}
-          className="rounded border border-zinc-600 px-4 py-2 text-sm text-zinc-300"
-        >
-          {summaryMode ? "Add leakage" : "View summary"}
-        </button>
-      </div>
+      
 
       {error && <p className="text-sm text-red-400">{error}</p>}
 
@@ -142,6 +133,18 @@ export default function Level3({ userId }: Props) {
           </div>
         </div>
       )}
+
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-semibold">Life Level 3 — Leakage</h2>
+
+        <button
+          onClick={() => setSummaryMode((v) => !v)}
+          className="rounded border border-zinc-600 px-4 py-2 text-sm text-zinc-300"
+        >
+          {summaryMode ? "Add leakage" : "View summary"}
+        </button>
+      </div>
+
     </div>
   );
 }
