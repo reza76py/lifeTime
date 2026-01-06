@@ -10,8 +10,11 @@ export type LifeSummaryResponse = {
     free_years: number;
   };
   maintenance_years: number;
+  leakage_years: number;
   category2: { label: string; years: number }[]; 
   category3: {label: string; years: number}[];
+  
+
   adjusted: {
     remaining_years: number;
     sleep_years: number;

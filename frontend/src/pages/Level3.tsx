@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import Cat3Bar from "../graphs/Cat3Bar";
 import { fetchLifeSummary, type LifeSummaryResponse } from "../api/lifeSummary";
 import { addCategory3 } from "../api/category3";
-
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   userId: number;
@@ -17,6 +17,7 @@ export default function Level3({ userId }: Props) {
   const [customHours, setCustomHours] = useState(0);
 
   const [summaryMode, setSummaryMode] = useState(false);
+  const navigate = useNavigate();
 
   const refresh = useCallback(async () => {
     const s = await fetchLifeSummary(userId);
@@ -43,7 +44,6 @@ export default function Level3({ userId }: Props) {
 
       await addCategory3(userId, customLabel.trim(), customHours);
 
-
       setCustomLabel("");
       setCustomHours(0);
 
@@ -68,8 +68,6 @@ export default function Level3({ userId }: Props) {
 
   return (
     <div className="space-y-8 max-w-xl mx-auto">
-      
-
       {error && <p className="text-sm text-red-400">{error}</p>}
 
       {adjusted && (
@@ -144,7 +142,12 @@ export default function Level3({ userId }: Props) {
           {summaryMode ? "Add leakage" : "View summary"}
         </button>
       </div>
-
+      <button
+        onClick={() => navigate("/total")}
+        className="w-full rounded bg-zinc-200 px-4 py-2 text-sm text-zinc-900"
+      >
+        View Life Total
+      </button>
     </div>
   );
 }

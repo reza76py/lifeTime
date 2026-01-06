@@ -5,6 +5,7 @@ import Start from "./pages/Start";
 import Level1 from "./pages/Level1";
 import Level2 from "./pages/Level2";
 import Level3 from "./pages/Level3";
+import Total from "./pages/Total";
 
 // import Cat1Bar from "./graphs/Cat1Bar";
 import type { Level1Result } from "./api/level1";
@@ -82,6 +83,16 @@ function App() {
                 element={
                   userId ? (
                     <Level3 userId={userId} />
+                  ) : (
+                    <Navigate to="/" replace />
+                  )
+                }
+              />
+              <Route
+                path="/total"
+                element={
+                  userId ? (
+                    <Total userId={userId} />
                   ) : (
                     <Navigate to="/" replace />
                   )
