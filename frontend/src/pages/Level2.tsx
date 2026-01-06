@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 import Cat2Bar from "../graphs/Cat2Bar";
 import { fetchLifeSummary, type LifeSummaryResponse } from "../api/lifeSummary";
 import { addCategory2 } from "../api/category2";
+import { useNavigate } from "react-router-dom";
 
 type Props = {
   userId: number;
@@ -18,6 +19,8 @@ export default function Level2({ userId }: Props) {
   const [summary, setSummary] = useState<LifeSummaryResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [summaryMode, setSummaryMode] = useState(false);
+  const navigate = useNavigate();
 
   const [hours, setHours] = useState<Record<string, number>>(() =>
     Object.fromEntries(PRESETS.map((p) => [p, 0]))
@@ -187,30 +190,47 @@ export default function Level2({ userId }: Props) {
         </div>
       )}
 
-      {/* PRESETS */}
-      <div className="space-y-4">
-        {PRESETS.map((label) => {
-          const isAdded = !!added[label];
-          const isEditing = !!editing[label];
-          const frozen = isAdded && !isEditing;
+      {summaryMode && summary && (
+        <div className="space-y-2">
+          <h3 className="text-sm text-zinc-400">Your life maintenance</h3>
+          <ul className="text-sm text-zinc-200 space-y-1">
+            {summary.category2.map((a) => (
+              <li key={a.label}>
+                • {a.label}: {a.years.toFixed(2)} years
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-          return (
-            <MaintenanceItem
-              key={label}
-              label={label}
-              value={hours[label] ?? 0}
-              frozen={frozen}
-              added={isAdded}
-              editing={isEditing}
-              loading={loading}
-              onChange={(v) => setHours((p) => ({ ...p, [label]: v }))}
-              onAdd={() => handleAdd(label)}
-              onEdit={() => startEdit(label)}
-              onSave={() => saveEdit(label)}
-            />
-          );
-        })}
-      </div>
+      {!summaryMode && (
+        <>
+          {/* PRESETS */}
+          <div className="space-y-4">
+            {PRESETS.map((label) => {
+              const isAdded = !!added[label];
+              const isEditing = !!editing[label];
+              const frozen = isAdded && !isEditing;
+
+              return (
+                <MaintenanceItem
+                  key={label}
+                  label={label}
+                  value={hours[label] ?? 0}
+                  frozen={frozen}
+                  added={isAdded}
+                  editing={isEditing}
+                  loading={loading}
+                  onChange={(v) => setHours((p) => ({ ...p, [label]: v }))}
+                  onAdd={() => handleAdd(label)}
+                  onEdit={() => startEdit(label)}
+                  onSave={() => saveEdit(label)}
+                />
+              );
+            })}
+          </div>
+        </>
+      )}
 
       {/* CUSTOM */}
       <div className="pt-6 border-t border-zinc-800 space-y-3">
@@ -239,6 +259,18 @@ export default function Level2({ userId }: Props) {
           </button>
         </div>
       </div>
+      <button
+        onClick={() => setSummaryMode((v) => !v)}
+        className="rounded border border-zinc-600 px-4 py-2 text-sm text-zinc-300"
+      >
+        {summaryMode ? "Edit activities" : "View summary"}
+      </button>
+      <button
+        onClick={() => navigate("/level3")}
+        className="w-full rounded bg-red-700 px-4 py-2 text-sm text-black"
+      >
+        Continue to Life Leakage
+      </button>
     </div>
   );
 }

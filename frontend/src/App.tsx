@@ -4,6 +4,7 @@ import { useState } from "react";
 import Start from "./pages/Start";
 import Level1 from "./pages/Level1";
 import Level2 from "./pages/Level2";
+import Level3 from "./pages/Level3";
 
 // import Cat1Bar from "./graphs/Cat1Bar";
 import type { Level1Result } from "./api/level1";
@@ -69,6 +70,18 @@ function App() {
                 element={
                   userId ? (
                     <Level2 userId={userId} />
+                  ) : (
+                    <Navigate to="/" replace />
+                  )
+                }
+              />
+
+              {/* Category 3 */}
+              <Route
+                path="/level3"
+                element={
+                  userId ? (
+                    <Level3 userId={userId} />
                   ) : (
                     <Navigate to="/" replace />
                   )
