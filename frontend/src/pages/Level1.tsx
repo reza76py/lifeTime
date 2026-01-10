@@ -18,11 +18,11 @@ export default function Level1({
   result,
 }: Props) {
   const [inputs, setInputs] = useState<Level1Payload>({
-    sleep_hours_per_day: 7,
-    work_hours_per_day: 8,
-    work_days_per_week: 5,
-    commute_hours_per_workday: 1,
-    daily_routine_hours: 2,
+    sleep_hours_per_day: 0,
+    work_hours_per_day: 0,
+    work_days_per_week: 0,
+    commute_hours_per_workday: 0,
+    daily_routine_hours: 0,
   });
 
   const [error, setError] = useState("");
@@ -71,7 +71,6 @@ export default function Level1({
             routine={result.routine_years}
             free={result.free_years}
           />
-          <p className="text-xs text-zinc-500">Category 1 life allocation</p>
         </div>
       )}
 
@@ -123,9 +122,7 @@ export default function Level1({
             Go to Life Level2
           </button>
 
-          <p className="mt-2 text-xs text-zinc-500 text-center">
-            Uses your remaining free time
-          </p>
+
         </div>
       )}
     </div>
@@ -149,6 +146,7 @@ function Input({
         type="number"
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        onFocus={(e) => e.currentTarget.select()}
         className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
       />
     </div>

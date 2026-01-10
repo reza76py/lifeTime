@@ -119,6 +119,7 @@ export default function Level3({ userId }: Props) {
               type="number"
               value={customHours}
               onChange={(e) => setCustomHours(Number(e.target.value))}
+              onFocus={(e) => e.currentTarget.select()}
               className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
             />
             <button

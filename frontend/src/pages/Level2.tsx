@@ -248,6 +248,7 @@ export default function Level2({ userId }: Props) {
             type="number"
             value={customHours}
             onChange={(e) => setCustomHours(Number(e.target.value))}
+            onFocus={(e) => e.currentTarget.select()}
             className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2"
           />
           <button
@@ -310,6 +311,7 @@ function MaintenanceItem({
           value={value}
           disabled={frozen}
           onChange={(e) => onChange(Number(e.target.value))}
+          onFocus={(e) => e.currentTarget.select()}
           className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 disabled:opacity-60"
         />
 
